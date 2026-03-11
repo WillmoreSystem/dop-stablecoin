@@ -1,32 +1,186 @@
 [
   {
-    "inputs": [{ "name": "asset", "type": "address" }],
-    "name": "getPrice",
-    "outputs": [{ "name": "", "type": "uint256" }],
-    "stateMutability": "view",
-    "type": "function"
+    "inputs": [
+      { "name": "_admin", "type": "address" },
+      { "name": "_dopToken", "type": "address" },
+      { "name": "_initialDopRate", "type": "uint256" }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
   },
   {
-    "inputs": [{ "name": "asset", "type": "address" }],
-    "name": "getUnderlyingPrice",
-    "outputs": [{ "name": "", "type": "uint256" }],
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "name": "token", "type": "address" },
+      { "name": "price", "type": "uint256" },
+      { "name": "timestamp", "type": "uint256" }
+    ],
+    "name": "PriceUpdated",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "name": "token", "type": "address" },
+      { "indexed": true, "name": "aggregator", "type": "address" }
+    ],
+    "name": "ChainlinkFeedSet",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "name": "newRate", "type": "uint256" }
+    ],
+    "name": "DOPRateUpdated",
+    "type": "event"
+  },
+  {
+    "inputs": [
+      { "name": "token", "type": "address" }
+    ],
+    "name": "getPrice",
+    "outputs": [
+      { "name": "price", "type": "uint256" }
+    ],
     "stateMutability": "view",
     "type": "function"
   },
   {
     "inputs": [
-      { "name": "lToken", "type": "address" },
-      { "name": "price", "type": "uint256" }
+      { "name": "tokens", "type": "address[]" }
     ],
-    "name": "setPrice",
+    "name": "getPrices",
+    "outputs": [
+      { "name": "prices", "type": "uint256[]" }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "token", "type": "address" }
+    ],
+    "name": "getPriceInfo",
+    "outputs": [
+      {
+        "components": [
+          { "name": "price", "type": "uint256" },
+          { "name": "timestamp", "type": "uint256" },
+          { "name": "isStale", "type": "bool" }
+        ],
+        "name": "info",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "newRate", "type": "uint256" }
+    ],
+    "name": "updateDOPRate",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
   },
   {
-    "inputs": [{ "name": "assets", "type": "address[]" }],
-    "name": "getPrices",
-    "outputs": [{ "name": "", "type": "uint256[]" }],
+    "inputs": [
+      { "name": "token", "type": "address" },
+      { "name": "price", "type": "uint256" }
+    ],
+    "name": "setCustomPrice",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "tokens", "type": "address[]" },
+      { "name": "prices", "type": "uint256[]" }
+    ],
+    "name": "setCustomPrices",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "token", "type": "address" },
+      { "name": "aggregator", "type": "address" }
+    ],
+    "name": "setChainlinkFeed",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "pool", "type": "address" }
+    ],
+    "name": "setLendingPool",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "dopUsdRate",
+    "outputs": [
+      { "name": "", "type": "uint256" }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "dopToken",
+    "outputs": [
+      { "name": "", "type": "address" }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "lendingPool",
+    "outputs": [
+      { "name": "", "type": "address" }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "token", "type": "address" }
+    ],
+    "name": "chainlinkAggregators",
+    "outputs": [
+      { "name": "", "type": "address" }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "token", "type": "address" }
+    ],
+    "name": "customPrices",
+    "outputs": [
+      { "name": "", "type": "uint256" }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "token", "type": "address" }
+    ],
+    "name": "useChainlink",
+    "outputs": [
+      { "name": "", "type": "bool" }
+    ],
     "stateMutability": "view",
     "type": "function"
   }

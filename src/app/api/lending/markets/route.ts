@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 
-// Mock lending markets data
+// Mock lending markets data with enhanced information
 const mockMarkets = {
   1: [ // Ethereum
     {
@@ -20,6 +20,10 @@ const mockMarkets = {
       icon: '/images/logo-dop.png',
       color: '#CE1126',
       isBaseAsset: false,
+      exchangeRate: 1.0234, // LToken to underlying exchange rate
+      totalReserves: 15000,
+      utilizationRate: 37.5,
+      description: 'Use your DOP as collateral to borrow USDT',
     },
     {
       id: 'usdt',
@@ -38,6 +42,10 @@ const mockMarkets = {
       icon: '/images/usdt-icon.svg',
       color: '#26A17B',
       isBaseAsset: true,
+      exchangeRate: 1.0156,
+      totalReserves: 85000,
+      utilizationRate: 55.2,
+      description: 'Supply USDT to earn yield or borrow against it',
     },
     {
       id: 'eth',
@@ -56,6 +64,10 @@ const mockMarkets = {
       icon: '/images/eth-icon.svg',
       color: '#627EEA',
       isBaseAsset: false,
+      exchangeRate: 1.0089,
+      totalReserves: 42000,
+      utilizationRate: 35.3,
+      description: 'Use ETH as collateral to borrow USDT',
     },
   ],
   56: [ // BSC
@@ -76,6 +88,10 @@ const mockMarkets = {
       icon: '/images/logo-dop.png',
       color: '#CE1126',
       isBaseAsset: false,
+      exchangeRate: 1.0189,
+      totalReserves: 12000,
+      utilizationRate: 40.0,
+      description: 'Use your DOP as collateral to borrow USDT',
     },
     {
       id: 'usdt',
@@ -94,6 +110,10 @@ const mockMarkets = {
       icon: '/images/usdt-icon.svg',
       color: '#26A17B',
       isBaseAsset: true,
+      exchangeRate: 1.0134,
+      totalReserves: 65000,
+      utilizationRate: 50.0,
+      description: 'Supply USDT to earn yield or borrow against it',
     },
     {
       id: 'bnb',
@@ -112,6 +132,10 @@ const mockMarkets = {
       icon: '/images/bsc-icon.svg',
       color: '#F0B90B',
       isBaseAsset: false,
+      exchangeRate: 1.0067,
+      totalReserves: 28000,
+      utilizationRate: 35.0,
+      description: 'Use BNB as collateral to borrow USDT',
     },
   ],
   728126428: [ // Tron
@@ -132,6 +156,10 @@ const mockMarkets = {
       icon: '/images/logo-dop.png',
       color: '#CE1126',
       isBaseAsset: false,
+      exchangeRate: 1.0212,
+      totalReserves: 8500,
+      utilizationRate: 36.0,
+      description: 'Use your DOP as collateral to borrow USDT',
     },
     {
       id: 'usdt',
@@ -150,6 +178,10 @@ const mockMarkets = {
       icon: '/images/usdt-icon.svg',
       color: '#26A17B',
       isBaseAsset: true,
+      exchangeRate: 1.0178,
+      totalReserves: 52000,
+      utilizationRate: 51.4,
+      description: 'Supply USDT to earn yield or borrow against it',
     },
     {
       id: 'trx',
@@ -168,8 +200,37 @@ const mockMarkets = {
       icon: '/images/tron-icon.svg',
       color: '#EB0029',
       isBaseAsset: false,
+      exchangeRate: 1.0045,
+      totalReserves: 15000,
+      utilizationRate: 35.0,
+      description: 'Use TRX as collateral to borrow USDT',
     },
   ],
+}
+
+// Protocol-wide stats
+const protocolStats = {
+  1: {
+    totalValueLocked: 10400000,
+    totalBorrowed: 4850000,
+    availableLiquidity: 5550000,
+    uniqueUsers: 1250,
+    totalReserves: 142000,
+  },
+  56: {
+    totalValueLocked: 7800000,
+    totalBorrowed: 3400000,
+    availableLiquidity: 4400000,
+    uniqueUsers: 890,
+    totalReserves: 105000,
+  },
+  728126428: {
+    totalValueLocked: 5200000,
+    totalBorrowed: 2400000,
+    availableLiquidity: 2800000,
+    uniqueUsers: 520,
+    totalReserves: 75500,
+  },
 }
 
 export async function GET(request: NextRequest) {
@@ -177,11 +238,45 @@ export async function GET(request: NextRequest) {
   const chainId = parseInt(searchParams.get('chainId') || '1')
 
   const markets = mockMarkets[chainId as keyof typeof mockMarkets] || mockMarkets[1]
+  const stats = protocolStats[chainId as keyof typeof protocolStats] || protocolStats[1]
+
+  // Calculate derived stats
+  const totalSupplied = markets.reduce((sum, m) => sum + m.totalSupply, 0)
+  const totalBorrowed = markets.reduce((sum, m) => sum + m.totalBorrow, 0)
+  const availableLiquidity = markets.reduce((sum, m) => sum + m.liquidity, 0)
 
   return NextResponse.json({
     chainId,
     markets,
-    totalValueLocked: markets.reduce((sum, m) => sum + m.totalSupply, 0),
-    totalBorrowed: markets.reduce((sum, m) => sum + m.totalBorrow, 0),
+    stats: {
+      ...stats,
+      totalSupplied,
+      totalBorrowed,
+      availableLiquidity,
+      marketsCount: markets.length,
+    },
+    baseAsset: {
+      symbol: 'USDT',
+      name: 'Tether USD',
+      address: chainId === 1 
+        ? '0xdAC17F958D2ee523a2206206994597C13D831ec7'
+        : chainId === 56
+        ? '0x55d398326f99059fF775485246999027B3197955'
+        : 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t',
+    },
+    // Protocol configuration
+    config: {
+      closeFactor: 0.5, // 50% max liquidation
+      liquidationIncentive: 0.08, // 8% bonus
+      minCollateralRatio: 1.1, // 110%
+      baseRatePerYear: 0.02, // 2%
+      reserveFactor: 0.10, // 10%
+    },
+    // Contract addresses (demo)
+    contracts: {
+      comptroller: '0xabcdef1234567890abcdef1234567890abcdef12',
+      priceOracle: '0xbcdef234567890abcdef1234567890abcdef1234',
+      lendingPool: '0xcdef3456789012abcdef1234567890abcdef12345',
+    },
   })
 }
