@@ -22,6 +22,15 @@ export function RateDisplay({
   const { t } = useLanguage()
   const { data: rateData, isLoading, refetch, isFetching } = useCurrentRate()
 
+  // Función auxiliar para obtener el cambio seguro
+  const getChange24h = (): number => {
+    if (!rateData || rateData.change24h === undefined || rateData.change24h === null) return 0
+    const num = Number(rateData.change24h)
+    return isNaN(num) ? 0 : num
+  }
+
+  const change24h = getChange24h()
+
   if (compact) {
     return (
       <div className={cn('flex items-center gap-2', className)}>
@@ -37,15 +46,15 @@ export function RateDisplay({
               <span
                 className={cn(
                   'text-xs flex items-center',
-                  rateData.change24h >= 0 ? 'text-green-500' : 'text-red-500'
+                  change24h >= 0 ? 'text-green-500' : 'text-red-500'
                 )}
               >
-                {rateData.change24h >= 0 ? (
+                {change24h >= 0 ? (
                   <TrendingUp className="w-3 h-3 mr-1" />
                 ) : (
                   <TrendingDown className="w-3 h-3 mr-1" />
                 )}
-                {Math.abs(rateData.change24h).toFixed(2)}%
+                {Math.abs(change24h).toFixed(2)}%
               </span>
             )}
           </>
@@ -90,17 +99,17 @@ export function RateDisplay({
               <div
                 className={cn(
                   'flex items-center text-sm mt-1',
-                  rateData.change24h >= 0 ? 'text-green-500' : 'text-red-500'
+                  change24h >= 0 ? 'text-green-500' : 'text-red-500'
                 )}
               >
-                {rateData.change24h >= 0 ? (
+                {change24h >= 0 ? (
                   <TrendingUp className="w-4 h-4 mr-1" />
                 ) : (
                   <TrendingDown className="w-4 h-4 mr-1" />
                 )}
                 <span>
-                  {rateData.change24h >= 0 ? '+' : ''}
-                  {rateData.change24h.toFixed(2)}% 24h
+                  {change24h >= 0 ? '+' : ''}
+                  {change24h.toFixed(2)}% 24h
                 </span>
               </div>
             )}

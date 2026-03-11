@@ -272,8 +272,8 @@ function MintContent() {
                   </span>
                 </div>
                 <div className="flex justify-between items-center mt-2 text-sm">
-                  <span className="text-muted-foreground">{t('mint.rate')}</span>
                   <span>1 USD = {rateData?.rate.toFixed(2) || '59.50'} DOP</span>
+                  <span>1 USD = {rateData?.rate.toFixed(2) ?? '59.50'} DOP</span>
                 </div>
               </div>
 

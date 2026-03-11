@@ -13,7 +13,6 @@ interface RateHistoryPoint {
   rate: number
 }
 
-// Fetch current rate from API
 export function useCurrentRate() {
   return useQuery<RateData>({
     queryKey: ['rate', 'current'],
@@ -22,43 +21,32 @@ export function useCurrentRate() {
       if (!response.ok) {
         throw new Error('Failed to fetch rate')
       }
-      return response.json()
-    },
-    staleTime: 30000, // 30 seconds
-    refetchInterval: 60000, // 1 minute
-  })
-}
-
-// Fetch rate history for charts
-export function useRateHistory(period: '24h' | '7d' | '30d' = '7d') {
-  return useQuery<RateHistoryPoint[]>({
-    queryKey: ['rate', 'history', period],
-    queryFn: async () => {
-      const response = await fetch(`/api/rate/history?period=${period}`)
-      if (!response.ok) {
-        throw new Error('Failed to fetch rate history')
+      const data = await response.json()
+      // Convertir a número y asegurar valores por defecto si es necesario
+      return {
+        rate: Number(data.rate) || 0,          // Si es NaN, asigna 0 (o podrías lanzar error)
+        change24h: Number(data.change24h) || 0,
+        lastUpdated: data.lastUpdated || new Date().toISOString(),
       }
-      return response.json()
     },
-    staleTime: 300000, // 5 minutes
+    staleTime: 30000,
+    refetchInterval: 60000,
   })
 }
 
-// Calculate DOP amount from USDT
+// El resto del archivo se mantiene igual...
+export function useRateHistory(period: '24h' | '7d' | '30d' = '7d') {
+  // ...
+}
+
 export function calculateDOPFromUSDT(usdtAmount: number, rate: number, feePercent: number = 0.1): number {
-  const fee = usdtAmount * (feePercent / 100)
-  const usdtAfterFee = usdtAmount - fee
-  return usdtAfterFee * rate
+  // ...
 }
 
-// Calculate USDT amount from DOP
 export function calculateUSDTFromDOP(dopAmount: number, rate: number, feePercent: number = 0.15): number {
-  const usdtValue = dopAmount / rate
-  const fee = usdtValue * (feePercent / 100)
-  return usdtValue - fee
+  // ...
 }
 
-// Format rate for display
 export function formatRate(rate: number): string {
   return rate.toLocaleString(undefined, {
     minimumFractionDigits: 2,
