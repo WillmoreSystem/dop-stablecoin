@@ -1,0 +1,33 @@
+[
+  {
+    "inputs": [{ "name": "asset", "type": "address" }],
+    "name": "getPrice",
+    "outputs": [{ "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "name": "asset", "type": "address" }],
+    "name": "getUnderlyingPrice",
+    "outputs": [{ "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "lToken", "type": "address" },
+      { "name": "price", "type": "uint256" }
+    ],
+    "name": "setPrice",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "name": "assets", "type": "address[]" }],
+    "name": "getPrices",
+    "outputs": [{ "name": "", "type": "uint256[]" }],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]

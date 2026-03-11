@@ -1,0 +1,137 @@
+[
+  {
+    "inputs": [],
+    "name": "getMarkets",
+    "outputs": [
+      {
+        "components": [
+          { "name": "lToken", "type": "address" },
+          { "name": "underlying", "type": "address" },
+          { "name": "symbol", "type": "string" },
+          { "name": "decimals", "type": "uint8" },
+          { "name": "collateralFactor", "type": "uint256" },
+          { "name": "liquidationThreshold", "type": "uint256" },
+          { "name": "supplyRate", "type": "uint256" },
+          { "name": "borrowRate", "type": "uint256" },
+          { "name": "totalSupply", "type": "uint256" },
+          { "name": "totalBorrow", "type": "uint256" },
+          { "name": "liquidity", "type": "uint256" },
+          { "name": "price", "type": "uint256" }
+        ],
+        "name": "",
+        "type": "tuple[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "name": "lToken", "type": "address" }],
+    "name": "enterMarkets",
+    "outputs": [{ "name": "", "type": "uint256[]" }],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "name": "lToken", "type": "address" }],
+    "name": "exitMarket",
+    "outputs": [{ "name": "", "type": "uint256" }],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "name": "account", "type": "address" }],
+    "name": "getAccountLiquidity",
+    "outputs": [
+      { "name": "error", "type": "uint256" },
+      { "name": "liquidity", "type": "uint256" },
+      { "name": "shortfall", "type": "uint256" }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "name": "account", "type": "address" }],
+    "name": "getAssetsIn",
+    "outputs": [{ "name": "", "type": "address[]" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "lToken", "type": "address" },
+      { "name": "account", "type": "address" }
+    ],
+    "name": "getAccountSnapshot",
+    "outputs": [
+      { "name": "error", "type": "uint256" },
+      { "name": "lTokenBalance", "type": "uint256" },
+      { "name": "borrowBalance", "type": "uint256" },
+      { "name": "exchangeRate", "type": "uint256" }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "name": "lToken", "type": "address" }],
+    "name": "markets",
+    "outputs": [
+      { "name": "isListed", "type": "bool" },
+      { "name": "collateralFactorMantissa", "type": "uint256" },
+      { "name": "liquidationThresholdMantissa", "type": "uint256" }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "oracle",
+    "outputs": [{ "name": "", "type": "address" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "closeFactor",
+    "outputs": [{ "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "liquidationIncentive",
+    "outputs": [{ "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "lTokenBorrowed", "type": "address" },
+      { "name": "lTokenCollateral", "type": "address" },
+      { "name": "borrower", "type": "address" },
+      { "name": "repayAmount", "type": "uint256" }
+    ],
+    "name": "liquidateBorrow",
+    "outputs": [{ "name": "", "type": "uint256" }],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "name": "lToken", "type": "address" },
+      { "indexed": true, "name": "account", "type": "address" }
+    ],
+    "name": "MarketEntered",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "name": "lToken", "type": "address" },
+      { "indexed": true, "name": "account", "type": "address" }
+    ],
+    "name": "MarketExited",
+    "type": "event"
+  }
+]

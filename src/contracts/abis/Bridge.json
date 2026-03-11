@@ -1,0 +1,209 @@
+[
+  {
+    "inputs": [
+      { "name": "recipient", "type": "address" },
+      { "name": "amount", "type": "uint256" },
+      { "name": "destChain", "type": "uint256" }
+    ],
+    "name": "initiateBridge",
+    "outputs": [{ "name": "", "type": "bytes32" }],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "requestId", "type": "bytes32" },
+      { "name": "sender", "type": "address" },
+      { "name": "recipient", "type": "address" },
+      { "name": "grossAmount", "type": "uint256" },
+      { "name": "netAmount", "type": "uint256" },
+      { "name": "fee", "type": "uint256" },
+      { "name": "sourceChain", "type": "uint256" },
+      { "name": "destChain", "type": "uint256" },
+      { "name": "nonce", "type": "uint256" },
+      { "name": "timestamp", "type": "uint256" }
+    ],
+    "name": "confirmAndExecute",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "requestId", "type": "bytes32" }
+    ],
+    "name": "getBridgeStatus",
+    "outputs": [
+      { "name": "executed", "type": "bool" },
+      { "name": "confirmationCount", "type": "uint256" },
+      { "name": "timestamp", "type": "uint256" }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "destChain", "type": "uint256" }
+    ],
+    "name": "outboundNonce",
+    "outputs": [{ "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "sourceChain", "type": "uint256" },
+      { "name": "destChain", "type": "uint256" },
+      { "name": "nonce", "type": "uint256" }
+    ],
+    "name": "processedNonces",
+    "outputs": [{ "name": "", "type": "bool" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "requestId", "type": "bytes32" }
+    ],
+    "name": "executed",
+    "outputs": [{ "name": "", "type": "bool" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "requestId", "type": "bytes32" }
+    ],
+    "name": "confirmations",
+    "outputs": [{ "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "requestId", "type": "bytes32" },
+      { "name": "relayer", "type": "address" }
+    ],
+    "name": "relayerConfirmed",
+    "outputs": [{ "name": "", "type": "bool" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "threshold",
+    "outputs": [{ "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalRelayers",
+    "outputs": [{ "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "bridgeFeeBps",
+    "outputs": [{ "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "dailyLimit",
+    "outputs": [{ "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "minAmount",
+    "outputs": [{ "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "maxAmount",
+    "outputs": [{ "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "chainId", "type": "uint256" }
+    ],
+    "name": "supportedChains",
+    "outputs": [{ "name": "", "type": "bool" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "REQUEST_EXPIRY",
+    "outputs": [{ "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "pause",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "unpause",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "paused",
+    "outputs": [{ "name": "", "type": "bool" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "name": "requestId", "type": "bytes32" },
+      { "indexed": true, "name": "sender", "type": "address" },
+      { "indexed": true, "name": "recipient", "type": "address" },
+      { "indexed": false, "name": "amount", "type": "uint256" },
+      { "indexed": false, "name": "sourceChain", "type": "uint256" },
+      { "indexed": false, "name": "destChain", "type": "uint256" },
+      { "indexed": false, "name": "nonce", "type": "uint256" },
+      { "indexed": false, "name": "timestamp", "type": "uint256" }
+    ],
+    "name": "BridgeInitiated",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "name": "requestId", "type": "bytes32" },
+      { "indexed": true, "name": "recipient", "type": "address" },
+      { "indexed": false, "name": "amount", "type": "uint256" },
+      { "indexed": false, "name": "sourceChain", "type": "uint256" },
+      { "indexed": false, "name": "destChain", "type": "uint256" },
+      { "indexed": false, "name": "relayer", "type": "address" }
+    ],
+    "name": "BridgeCompleted",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "name": "requestId", "type": "bytes32" },
+      { "indexed": true, "name": "relayer", "type": "address" },
+      { "indexed": false, "name": "confirmationCount", "type": "uint256" }
+    ],
+    "name": "BridgeConfirmed",
+    "type": "event"
+  }
+]
